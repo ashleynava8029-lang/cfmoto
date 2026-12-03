@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFMOTO Agencia</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="logo">CFMOTO</div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#motos">Motos</a>
+            <a href="#videos">Videos</a>
+            <a href="#sucursales">Sucursales</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- INICIO -->
+    <section id="inicio" class="inicio">
+        <div class="inicio-texto">
+            <h1>CFMOTO</h1>
+            <h2>TU PRÓXIMA AVENTURA</h2>
+            <p>Descubre una nueva forma de vivir la emoción sobre dos ruedas.</p>
+            <a href="#motos" class="boton">VER MOTOCICLETAS</a>
+        </div>
+    </section>
+
+    <!-- MOTOCICLETAS -->
+    <section id="motos" class="seccion">
+        <h2>NUESTRAS MOTOCICLETAS</h2>
+        <p>Encuentra el modelo ideal para tu próxima aventura.</p>
+
+        <input
+            type="text"
+            id="buscar"
+            placeholder="Buscar motocicleta..."
+        >
+
+        <div class="filtros">
+            <button class="activo" onclick="filtrar('todas', this)">Todas</button>
+            <button onclick="filtrar('NK', this)">NK</button>
+            <button onclick="filtrar('SR', this)">SR</button>
+            <button onclick="filtrar('CL', this)">CL</button>
+            <button onclick="filtrar('MT', this)">MT</button>
+            <button onclick="filtrar('PAPIO', this)">PAPIO</button>
+            <button onclick="filtrar('SC', this)">SC</button>
+        </div>
+
+        <p id="sin-resultados" hidden>No se encontraron motocicletas.</p>
+
+        <div class="motos" id="contenedor-motos">
+
+            <!-- NK -->
+            <div class="moto" data-categoria="NK">
+                <img src="IMAGENES/nk250.png" alt="250NK">
+                <div class="informacion">
+                    <h3>250NK FUN</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Motocicleta naked, deportiva y versátil.</p>
+                    <button onclick="verMoto('250NK FUN')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="NK">
+                <img src="IMAGENES/300 nk.jpg" alt="300NK">
+                <div class="informacion">
+                    <h3>300NK</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Diseño moderno y rendimiento deportivo.</p>
+                    <button onclick="verMoto('300NK')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="NK">
+                <img src="IMAGENES/400nk.jpg" alt="450NK G2">
+                <div class="informacion">
+                    <h3>450NK G2</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Motocicleta naked de carácter deportivo.</p>
+                    <button onclick="verMoto('450NK G2')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="NK">
+                <img src="IMAGENES/675nk.jpg" alt="675NK">
+                <div class="informacion">
+                    <h3>675NK</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Diseño agresivo y estilo deportivo.</p>
+                    <button onclick="verMoto('675NK')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="NK">
+                <img src="IMAGENES/800nk.jpg" alt="800NK TC">
+                <div class="informacion">
+                    <h3>800NK TC</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Potencia y tecnología para la carretera.</p>
+                    <button onclick="verMoto('800NK TC')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <!-- SR -->
+            <div class="moto" data-categoria="SR">
+                <img src="IMAGENES/sr250.jpg" alt="250SR">
+                <div class="informacion">
+                    <h3>250SR FUN</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Estilo deportivo con diseño aerodinámico.</p>
+                    <button onclick="verMoto('250SR FUN')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="SR">
+                <img src="IMAGENES/300sr.jpg" alt="300SR">
+                <div class="informacion">
+                    <h3>300SR</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Diseño deportivo para disfrutar cada recorrido.</p>
+                    <button onclick="verMoto('300SR')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="SR">
+                <img src="IMAGENES/400sr.jpg" alt="450SR">
+                <div class="informacion">
+                    <h3>450SR</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Deportiva con estilo y tecnología.</p>
+                    <button onclick="verMoto('450SR')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="SR">
+                <img src="IMAGENES/450c.jpg" alt="450SR-S TC">
+                <div class="informacion">
+                    <h3>450SR-S TC</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Diseño deportivo y detalles modernos.</p>
+                    <button onclick="verMoto('450SR-S TC')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="SR">
+                <img src="IMAGENES/500sr.jpg" alt="500SR VOOM">
+                <div class="informacion">
+                    <h3>500SR VOOM</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Estilo deportivo con personalidad propia.</p>
+                    <button onclick="verMoto('500SR VOOM')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="SR">
+                <img src="IMAGENES/675sr.jpg" alt="675SR-R">
+                <div class="informacion">
+                    <h3>675SR-R</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Motocicleta deportiva de alto rendimiento.</p>
+                    <button onclick="verMoto('675SR-R')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <!-- CL -->
+            <div class="moto" data-categoria="CL">
+                <img src="IMAGENES/clc2.jpg" alt="250CL-C">
+                <div class="informacion">
+                    <h3>250CL-C</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Estilo clásico con una apariencia elegante.</p>
+                    <button onclick="verMoto('250CL-C')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="CL">
+                <img src="IMAGENES/400 cl.jpg" alt="450CL-C">
+                <div class="informacion">
+                    <h3>450CL-C</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Diseño cruiser con estilo clásico.</p>
+                    <button onclick="verMoto('450CL-C')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="CL">
+                <img src="IMAGENES/450bober.jpg" alt="450CL-C Bobber">
+                <div class="informacion">
+                    <h3>450CL-C BOBBER</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Diseño bobber con una apariencia distintiva.</p>
+                    <button onclick="verMoto('450CL-C BOBBER')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <!-- MT -->
+            <div class="moto" data-categoria="MT">
+                <img src="IMAGENES/450mt.jpg" alt="450MT">
+                <div class="informacion">
+                    <h3>450MT</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Preparada para recorrer distintos caminos.</p>
+                    <button onclick="verMoto('450MT')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="MT">
+                <img src="IMAGENES/mt700.jpg" alt="700MT">
+                <div class="informacion">
+                    <h3>700MT</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Motocicleta touring para tus recorridos.</p>
+                    <button onclick="verMoto('700MT')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="MT">
+                <img src="IMAGENES/mtg2.jpg" alt="700MT G2">
+                <div class="informacion">
+                    <h3>700MT G2</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Comodidad y aventura en cada trayecto.</p>
+                    <button onclick="verMoto('700MT G2')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="MT">
+                <img src="IMAGENES/800mt.jpg" alt="800MT-X">
+                <div class="informacion">
+                    <h3>800MT-X</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Diseñada para explorar nuevos caminos.</p>
+                    <button onclick="verMoto('800MT-X')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="MT">
+                <img src="IMAGENES/mt.jpg" alt="800MT Explore Edition">
+                <div class="informacion">
+                    <h3>800MT EXPLORE EDITION</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Una opción touring para grandes aventuras.</p>
+                    <button onclick="verMoto('800MT EXPLORE EDITION')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <!-- PAPIO -->
+            <div class="moto" data-categoria="PAPIO">
+                <img src="IMAGENES/xio.jpg" alt="XO PAPIO RACER">
+                <div class="informacion">
+                    <h3>XO PAPIO RACER</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Diseño compacto con personalidad deportiva.</p>
+                    <button onclick="verMoto('XO PAPIO RACER')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <!-- SC -->
+            <div class="moto" data-categoria="SC">
+                <img src="IMAGENES/sc2.jpg" alt="150SC">
+                <div class="informacion">
+                    <h3>150SC</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Diseño urbano para tus recorridos diarios.</p>
+                    <button onclick="verMoto('150SC')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+            <div class="moto" data-categoria="SC">
+                <img src="IMAGENES/1.jpg" alt="150 AURA">
+                <div class="informacion">
+                    <h3>150 AURA</h3>
+                    <h4>Solicita cotización</h4>
+                    <p>Estilo moderno y práctico para la ciudad.</p>
+                    <button onclick="verMoto('150 AURA')">VER INFORMACIÓN</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+   <!-- VIDEOS -->
+    <section id="videos" class="seccion">
+        <h2>VIDEOS CFMOTO</h2>
+        <p>Descubre la emoción de conducir CFMOTO.</p>
+
+        <video id="reproductor" controls width="100%" preload="metadata">
+            <source src="VIDEOS/cfmoto.mp4" type="video/mp4">
+            Tu navegador no permite reproducir este video.
+        </video>
+    </section>
+
+    <!-- SUCURSALES -->
+    <section id="sucursales" class="seccion">
+        <h2>NUESTRAS SUCURSALES</h2>
+
+        <div class="sucursales">
+
+            <div class="sucursal">
+                <h3>Tlaxcala</h3>
+                <p>Consulta ubicaciones CFMOTO en Tlaxcala.</p>
+                <a href="https://www.google.com/maps/search/CFMOTO+Tlaxcala"
+                   target="_blank" rel="noopener">VER UBICACIÓN</a>
+            </div>
+
+            <div class="sucursal">
+                <h3>Puebla</h3>
+                <p>Consulta ubicaciones CFMOTO en Puebla.</p>
+                <a href="https://www.google.com/maps/search/CFMOTO+Puebla"
+                   target="_blank" rel="noopener">VER UBICACIÓN</a>
+            </div>
+
+            <div class="sucursal">
+                <h3>Ciudad de México</h3>
+                <p>Consulta ubicaciones CFMOTO en CDMX.</p>
+                <a href="https://www.google.com/maps/search/CFMOTO+Ciudad+de+Mexico"
+                   target="_blank" rel="noopener">VER UBICACIÓN</a>
+            </div>
+
+            <div class="sucursal">
+                <h3>Estado de México</h3>
+                <p>Consulta ubicaciones CFMOTO en Estado de México.</p>
+                <a href="https://www.google.com/maps/search/CFMOTO+Estado+de+Mexico"
+                   target="_blank" rel="noopener">VER UBICACIÓN</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="seccion">
+        <h2>CONTACTO</h2>
+        <p>Solicita información sobre tu motocicleta favorita.</p>
+
+        <form id="formulario-contacto">
+            <input type="text" id="nombre" placeholder="Nombre completo" required>
+
+            <input type="email" id="correo" placeholder="Correo electrónico" required>
+
+            <input type="tel" id="telefono" placeholder="Teléfono" required>
+
+            <select id="modelo" required>
+                <option value="">Selecciona una motocicleta</option>
+                <option>250NK FUN</option>
+                <option>300NK</option>
+                <option>450NK G2</option>
+                <option>675NK</option>
+                <option>800NK TC</option>
+                <option>250SR FUN</option>
+                <option>300SR</option>
+                <option>450SR</option>
+                <option>450SR-S TC</option>
+                <option>500SR VOOM</option>
+                <option>675SR-R</option>
+                <option>250CL-C</option>
+                <option>450CL-C</option>
+                <option>450CL-C BOBBER</option>
+                <option>450MT</option>
+                <option>700MT</option>
+                <option>700MT G2</option>
+                <option>800MT-X</option>
+                <option>800MT EXPLORE EDITION</option>
+                <option>XO PAPIO RACER</option>
+                <option>150SC</option>
+                <option>150 AURA</option>
+            </select>
+
+            <textarea id="mensaje" placeholder="Escribe tu mensaje"></textarea>
+
+            <button type="submit">ENVIAR SOLICITUD</button>
+        </form>
+
+        <p id="respuesta-formulario"></p>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <h2>CFMOTO</h2>
+        <p>Vive la aventura. Descubre tu camino.</p>
+        <p>© 2026 CFMOTO Agencia. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
